@@ -1,0 +1,1154 @@
+[
+  {
+    "regime": "gradual",
+    "seed": 40001,
+    "policy": "nominal",
+    "levels": 3,
+    "old": 50028,
+    "new": 50028,
+    "delta": 0.0
+  },
+  {
+    "regime": "gradual",
+    "seed": 40001,
+    "policy": "robust",
+    "levels": 3,
+    "old": 48000,
+    "new": 48000,
+    "delta": 0.0
+  },
+  {
+    "regime": "gradual",
+    "seed": 40001,
+    "policy": "information",
+    "levels": 3,
+    "old": 68333,
+    "new": 68334,
+    "delta": 434.0277777798474
+  },
+  {
+    "regime": "gradual",
+    "seed": 40001,
+    "policy": "value",
+    "levels": 3,
+    "old": 76538,
+    "new": 76539,
+    "delta": 434.0277777761221
+  },
+  {
+    "regime": "gradual",
+    "seed": 40002,
+    "policy": "nominal",
+    "levels": 3,
+    "old": 43173,
+    "new": 43172,
+    "delta": -434.0277777761221
+  },
+  {
+    "regime": "gradual",
+    "seed": 40002,
+    "policy": "robust",
+    "levels": 3,
+    "old": 48000,
+    "new": 48000,
+    "delta": 0.0
+  },
+  {
+    "regime": "gradual",
+    "seed": 40002,
+    "policy": "information",
+    "levels": 3,
+    "old": 70712,
+    "new": 70711,
+    "delta": -434.0277777798474
+  },
+  {
+    "regime": "gradual",
+    "seed": 40002,
+    "policy": "value",
+    "levels": 3,
+    "old": 91197,
+    "new": 91195,
+    "delta": -868.0555555522442
+  },
+  {
+    "regime": "gradual",
+    "seed": 40003,
+    "policy": "nominal",
+    "levels": 3,
+    "old": 42350,
+    "new": 42349,
+    "delta": -434.0277777761221
+  },
+  {
+    "regime": "gradual",
+    "seed": 40003,
+    "policy": "robust",
+    "levels": 3,
+    "old": 46583,
+    "new": 46564,
+    "delta": -8246.527777779847
+  },
+  {
+    "regime": "gradual",
+    "seed": 40003,
+    "policy": "information",
+    "levels": 3,
+    "old": 61856,
+    "new": 61855,
+    "delta": -434.0277777798474
+  },
+  {
+    "regime": "gradual",
+    "seed": 40003,
+    "policy": "value",
+    "levels": 3,
+    "old": 80752,
+    "new": 80750,
+    "delta": -868.0555555596948
+  },
+  {
+    "regime": "gradual",
+    "seed": 40004,
+    "policy": "nominal",
+    "levels": 3,
+    "old": 31102,
+    "new": 31100,
+    "delta": -868.0555555559695
+  },
+  {
+    "regime": "gradual",
+    "seed": 40004,
+    "policy": "robust",
+    "levels": 3,
+    "old": 48000,
+    "new": 48000,
+    "delta": 0.0
+  },
+  {
+    "regime": "gradual",
+    "seed": 40004,
+    "policy": "information",
+    "levels": 3,
+    "old": 68064,
+    "new": 68064,
+    "delta": 0.0
+  },
+  {
+    "regime": "gradual",
+    "seed": 40004,
+    "policy": "value",
+    "levels": 3,
+    "old": 63117,
+    "new": 63117,
+    "delta": 0.0
+  },
+  {
+    "regime": "gradual",
+    "seed": 40005,
+    "policy": "nominal",
+    "levels": 3,
+    "old": 38089,
+    "new": 38091,
+    "delta": 868.0555555559695
+  },
+  {
+    "regime": "gradual",
+    "seed": 40005,
+    "policy": "robust",
+    "levels": 3,
+    "old": 48000,
+    "new": 48000,
+    "delta": 0.0
+  },
+  {
+    "regime": "gradual",
+    "seed": 40005,
+    "policy": "information",
+    "levels": 3,
+    "old": 68711,
+    "new": 68712,
+    "delta": 434.0277777798474
+  },
+  {
+    "regime": "gradual",
+    "seed": 40005,
+    "policy": "value",
+    "levels": 3,
+    "old": 89322,
+    "new": 89324,
+    "delta": 868.0555555596948
+  },
+  {
+    "regime": "gradual",
+    "seed": 40006,
+    "policy": "nominal",
+    "levels": 3,
+    "old": 38317,
+    "new": 38315,
+    "delta": -868.0555555559695
+  },
+  {
+    "regime": "gradual",
+    "seed": 40006,
+    "policy": "robust",
+    "levels": 3,
+    "old": 48000,
+    "new": 48000,
+    "delta": 0.0
+  },
+  {
+    "regime": "gradual",
+    "seed": 40006,
+    "policy": "information",
+    "levels": 3,
+    "old": 61819,
+    "new": 61817,
+    "delta": -868.0555555559695
+  },
+  {
+    "regime": "gradual",
+    "seed": 40006,
+    "policy": "value",
+    "levels": 3,
+    "old": 78229,
+    "new": 78224,
+    "delta": -2170.138888888061
+  },
+  {
+    "regime": "gradual",
+    "seed": 40007,
+    "policy": "nominal",
+    "levels": 3,
+    "old": 41911,
+    "new": 41910,
+    "delta": -434.0277777761221
+  },
+  {
+    "regime": "gradual",
+    "seed": 40007,
+    "policy": "robust",
+    "levels": 3,
+    "old": 48000,
+    "new": 48000,
+    "delta": 0.0
+  },
+  {
+    "regime": "gradual",
+    "seed": 40007,
+    "policy": "information",
+    "levels": 3,
+    "old": 59887,
+    "new": 59886,
+    "delta": -434.0277777761221
+  },
+  {
+    "regime": "gradual",
+    "seed": 40007,
+    "policy": "value",
+    "levels": 3,
+    "old": 61574,
+    "new": 61570,
+    "delta": -1736.111111111939
+  },
+  {
+    "regime": "gradual",
+    "seed": 40008,
+    "policy": "nominal",
+    "levels": 3,
+    "old": 29388,
+    "new": 29386,
+    "delta": -868.0555555559695
+  },
+  {
+    "regime": "gradual",
+    "seed": 40008,
+    "policy": "robust",
+    "levels": 3,
+    "old": 48000,
+    "new": 48000,
+    "delta": 0.0
+  },
+  {
+    "regime": "gradual",
+    "seed": 40008,
+    "policy": "information",
+    "levels": 3,
+    "old": 71703,
+    "new": 71702,
+    "delta": -434.0277777761221
+  },
+  {
+    "regime": "gradual",
+    "seed": 40008,
+    "policy": "value",
+    "levels": 3,
+    "old": 87966,
+    "new": 87966,
+    "delta": 0.0
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40001,
+    "policy": "nominal",
+    "levels": 3,
+    "old": 48959,
+    "new": 48959,
+    "delta": 0.0
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40001,
+    "policy": "robust",
+    "levels": 3,
+    "old": 0,
+    "new": 0,
+    "delta": 0.0
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40001,
+    "policy": "information",
+    "levels": 3,
+    "old": 63821,
+    "new": 63822,
+    "delta": 434.0277777761221
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40001,
+    "policy": "value",
+    "levels": 3,
+    "old": 71437,
+    "new": 71438,
+    "delta": 434.0277777761221
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40002,
+    "policy": "nominal",
+    "levels": 3,
+    "old": 36142,
+    "new": 36142,
+    "delta": 0.0
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40002,
+    "policy": "robust",
+    "levels": 3,
+    "old": 0,
+    "new": 0,
+    "delta": 0.0
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40002,
+    "policy": "information",
+    "levels": 3,
+    "old": 62426,
+    "new": 62424,
+    "delta": -868.0555555559695
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40002,
+    "policy": "value",
+    "levels": 3,
+    "old": 66361,
+    "new": 66358,
+    "delta": -1302.0833333358169
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40003,
+    "policy": "nominal",
+    "levels": 3,
+    "old": 40420,
+    "new": 40419,
+    "delta": -434.0277777761221
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40003,
+    "policy": "robust",
+    "levels": 3,
+    "old": 0,
+    "new": 0,
+    "delta": 0.0
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40003,
+    "policy": "information",
+    "levels": 3,
+    "old": 53257,
+    "new": 53256,
+    "delta": -434.0277777798474
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40003,
+    "policy": "value",
+    "levels": 3,
+    "old": 74109,
+    "new": 74108,
+    "delta": -434.0277777761221
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40004,
+    "policy": "nominal",
+    "levels": 3,
+    "old": 11562,
+    "new": 11560,
+    "delta": -868.0555555559695
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40004,
+    "policy": "robust",
+    "levels": 3,
+    "old": 0,
+    "new": 0,
+    "delta": 0.0
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40004,
+    "policy": "information",
+    "levels": 3,
+    "old": 53219,
+    "new": 53219,
+    "delta": 0.0
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40004,
+    "policy": "value",
+    "levels": 3,
+    "old": 44180,
+    "new": 44178,
+    "delta": -868.0555555559695
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40005,
+    "policy": "nominal",
+    "levels": 3,
+    "old": 36423,
+    "new": 36425,
+    "delta": 868.0555555559695
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40005,
+    "policy": "robust",
+    "levels": 3,
+    "old": 0,
+    "new": 0,
+    "delta": 0.0
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40005,
+    "policy": "information",
+    "levels": 3,
+    "old": 57089,
+    "new": 57090,
+    "delta": 434.0277777761221
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40005,
+    "policy": "value",
+    "levels": 3,
+    "old": 87656,
+    "new": 87658,
+    "delta": 868.0555555596948
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40006,
+    "policy": "nominal",
+    "levels": 3,
+    "old": 32567,
+    "new": 32566,
+    "delta": -434.0277777761221
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40006,
+    "policy": "robust",
+    "levels": 3,
+    "old": 0,
+    "new": 0,
+    "delta": 0.0
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40006,
+    "policy": "information",
+    "levels": 3,
+    "old": 50854,
+    "new": 50846,
+    "delta": -3472.222222223878
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40006,
+    "policy": "value",
+    "levels": 3,
+    "old": 60200,
+    "new": 60198,
+    "delta": -868.0555555559695
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40007,
+    "policy": "nominal",
+    "levels": 3,
+    "old": 34845,
+    "new": 34841,
+    "delta": -1736.1111111100763
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40007,
+    "policy": "robust",
+    "levels": 3,
+    "old": 0,
+    "new": 0,
+    "delta": 0.0
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40007,
+    "policy": "information",
+    "levels": 3,
+    "old": 53894,
+    "new": 53893,
+    "delta": -434.0277777798474
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40007,
+    "policy": "value",
+    "levels": 3,
+    "old": 52538,
+    "new": 52533,
+    "delta": -2170.138888888061
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40008,
+    "policy": "nominal",
+    "levels": 3,
+    "old": 24631,
+    "new": 24631,
+    "delta": 0.0
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40008,
+    "policy": "robust",
+    "levels": 3,
+    "old": 0,
+    "new": 0,
+    "delta": 0.0
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40008,
+    "policy": "information",
+    "levels": 3,
+    "old": 67610,
+    "new": 67608,
+    "delta": -868.0555555559695
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40008,
+    "policy": "value",
+    "levels": 3,
+    "old": 88363,
+    "new": 88363,
+    "delta": 0.0
+  },
+  {
+    "regime": "gradual",
+    "seed": 40001,
+    "policy": "nominal",
+    "levels": 4,
+    "old": 50028,
+    "new": 50055,
+    "delta": 11718.75
+  },
+  {
+    "regime": "gradual",
+    "seed": 40001,
+    "policy": "robust",
+    "levels": 4,
+    "old": 48000,
+    "new": 48000,
+    "delta": 0.0
+  },
+  {
+    "regime": "gradual",
+    "seed": 40001,
+    "policy": "information",
+    "levels": 4,
+    "old": 68333,
+    "new": 68386,
+    "delta": 23003.472222223878
+  },
+  {
+    "regime": "gradual",
+    "seed": 40001,
+    "policy": "value",
+    "levels": 4,
+    "old": 76538,
+    "new": 76578,
+    "delta": 17361.11111111194
+  },
+  {
+    "regime": "gradual",
+    "seed": 40002,
+    "policy": "nominal",
+    "levels": 4,
+    "old": 43173,
+    "new": 43057,
+    "delta": -50347.22222222388
+  },
+  {
+    "regime": "gradual",
+    "seed": 40002,
+    "policy": "robust",
+    "levels": 4,
+    "old": 48000,
+    "new": 48000,
+    "delta": 0.0
+  },
+  {
+    "regime": "gradual",
+    "seed": 40002,
+    "policy": "information",
+    "levels": 4,
+    "old": 70712,
+    "new": 70596,
+    "delta": -50347.22222222388
+  },
+  {
+    "regime": "gradual",
+    "seed": 40002,
+    "policy": "value",
+    "levels": 4,
+    "old": 91197,
+    "new": 91017,
+    "delta": -78125.0
+  },
+  {
+    "regime": "gradual",
+    "seed": 40003,
+    "policy": "nominal",
+    "levels": 4,
+    "old": 42350,
+    "new": 42326,
+    "delta": -10416.666666664183
+  },
+  {
+    "regime": "gradual",
+    "seed": 40003,
+    "policy": "robust",
+    "levels": 4,
+    "old": 46583,
+    "new": 46117,
+    "delta": -202256.94444444776
+  },
+  {
+    "regime": "gradual",
+    "seed": 40003,
+    "policy": "information",
+    "levels": 4,
+    "old": 61856,
+    "new": 61803,
+    "delta": -23003.472222223878
+  },
+  {
+    "regime": "gradual",
+    "seed": 40003,
+    "policy": "value",
+    "levels": 4,
+    "old": 80752,
+    "new": 80675,
+    "delta": -33420.13888888806
+  },
+  {
+    "regime": "gradual",
+    "seed": 40004,
+    "policy": "nominal",
+    "levels": 4,
+    "old": 31102,
+    "new": 30928,
+    "delta": -75520.83333333209
+  },
+  {
+    "regime": "gradual",
+    "seed": 40004,
+    "policy": "robust",
+    "levels": 4,
+    "old": 48000,
+    "new": 48000,
+    "delta": 0.0
+  },
+  {
+    "regime": "gradual",
+    "seed": 40004,
+    "policy": "information",
+    "levels": 4,
+    "old": 68064,
+    "new": 68026,
+    "delta": -16493.05555555597
+  },
+  {
+    "regime": "gradual",
+    "seed": 40004,
+    "policy": "value",
+    "levels": 4,
+    "old": 63117,
+    "new": 63047,
+    "delta": -30381.94444444403
+  },
+  {
+    "regime": "gradual",
+    "seed": 40005,
+    "policy": "nominal",
+    "levels": 4,
+    "old": 38089,
+    "new": 38165,
+    "delta": 32986.111111110076
+  },
+  {
+    "regime": "gradual",
+    "seed": 40005,
+    "policy": "robust",
+    "levels": 4,
+    "old": 48000,
+    "new": 48000,
+    "delta": 0.0
+  },
+  {
+    "regime": "gradual",
+    "seed": 40005,
+    "policy": "information",
+    "levels": 4,
+    "old": 68711,
+    "new": 68801,
+    "delta": 39062.5
+  },
+  {
+    "regime": "gradual",
+    "seed": 40005,
+    "policy": "value",
+    "levels": 4,
+    "old": 89322,
+    "new": 89442,
+    "delta": 52083.33333333582
+  },
+  {
+    "regime": "gradual",
+    "seed": 40006,
+    "policy": "nominal",
+    "levels": 4,
+    "old": 38317,
+    "new": 38199,
+    "delta": -51215.277777777985
+  },
+  {
+    "regime": "gradual",
+    "seed": 40006,
+    "policy": "robust",
+    "levels": 4,
+    "old": 48000,
+    "new": 48000,
+    "delta": 0.0
+  },
+  {
+    "regime": "gradual",
+    "seed": 40006,
+    "policy": "information",
+    "levels": 4,
+    "old": 61819,
+    "new": 61649,
+    "delta": -73784.72222222015
+  },
+  {
+    "regime": "gradual",
+    "seed": 40006,
+    "policy": "value",
+    "levels": 4,
+    "old": 78229,
+    "new": 77893,
+    "delta": -145833.33333332837
+  },
+  {
+    "regime": "gradual",
+    "seed": 40007,
+    "policy": "nominal",
+    "levels": 4,
+    "old": 41911,
+    "new": 41861,
+    "delta": -21701.38888888806
+  },
+  {
+    "regime": "gradual",
+    "seed": 40007,
+    "policy": "robust",
+    "levels": 4,
+    "old": 48000,
+    "new": 48000,
+    "delta": 0.0
+  },
+  {
+    "regime": "gradual",
+    "seed": 40007,
+    "policy": "information",
+    "levels": 4,
+    "old": 59887,
+    "new": 59846,
+    "delta": -17795.13888888806
+  },
+  {
+    "regime": "gradual",
+    "seed": 40007,
+    "policy": "value",
+    "levels": 4,
+    "old": 61574,
+    "new": 61365,
+    "delta": -90711.80555555597
+  },
+  {
+    "regime": "gradual",
+    "seed": 40008,
+    "policy": "nominal",
+    "levels": 4,
+    "old": 29388,
+    "new": 29257,
+    "delta": -56857.638888889924
+  },
+  {
+    "regime": "gradual",
+    "seed": 40008,
+    "policy": "robust",
+    "levels": 4,
+    "old": 48000,
+    "new": 48000,
+    "delta": 0.0
+  },
+  {
+    "regime": "gradual",
+    "seed": 40008,
+    "policy": "information",
+    "levels": 4,
+    "old": 71703,
+    "new": 71627,
+    "delta": -32986.11111111194
+  },
+  {
+    "regime": "gradual",
+    "seed": 40008,
+    "policy": "value",
+    "levels": 4,
+    "old": 87966,
+    "new": 87966,
+    "delta": 0.0
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40001,
+    "policy": "nominal",
+    "levels": 4,
+    "old": 48959,
+    "new": 48991,
+    "delta": 13888.888888888061
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40001,
+    "policy": "robust",
+    "levels": 4,
+    "old": 0,
+    "new": 0,
+    "delta": 0.0
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40001,
+    "policy": "information",
+    "levels": 4,
+    "old": 63821,
+    "new": 63851,
+    "delta": 13020.833333332092
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40001,
+    "policy": "value",
+    "levels": 4,
+    "old": 71437,
+    "new": 71446,
+    "delta": 3906.25
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40002,
+    "policy": "nominal",
+    "levels": 4,
+    "old": 36142,
+    "new": 36142,
+    "delta": 0.0
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40002,
+    "policy": "robust",
+    "levels": 4,
+    "old": 0,
+    "new": 0,
+    "delta": 0.0
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40002,
+    "policy": "information",
+    "levels": 4,
+    "old": 62426,
+    "new": 62252,
+    "delta": -75520.83333333209
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40002,
+    "policy": "value",
+    "levels": 4,
+    "old": 66361,
+    "new": 66118,
+    "delta": -105468.75
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40003,
+    "policy": "nominal",
+    "levels": 4,
+    "old": 40420,
+    "new": 40383,
+    "delta": -16059.027777776122
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40003,
+    "policy": "robust",
+    "levels": 4,
+    "old": 0,
+    "new": 0,
+    "delta": 0.0
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40003,
+    "policy": "information",
+    "levels": 4,
+    "old": 53257,
+    "new": 53220,
+    "delta": -16059.027777779847
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40003,
+    "policy": "value",
+    "levels": 4,
+    "old": 74109,
+    "new": 74072,
+    "delta": -16059.027777776122
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40004,
+    "policy": "nominal",
+    "levels": 4,
+    "old": 11562,
+    "new": 11362,
+    "delta": -86805.55555555597
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40004,
+    "policy": "robust",
+    "levels": 4,
+    "old": 0,
+    "new": 0,
+    "delta": 0.0
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40004,
+    "policy": "information",
+    "levels": 4,
+    "old": 53219,
+    "new": 53247,
+    "delta": 12152.777777776122
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40004,
+    "policy": "value",
+    "levels": 4,
+    "old": 44180,
+    "new": 43980,
+    "delta": -86805.55555555597
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40005,
+    "policy": "nominal",
+    "levels": 4,
+    "old": 36423,
+    "new": 36592,
+    "delta": 73350.69444444403
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40005,
+    "policy": "robust",
+    "levels": 4,
+    "old": 0,
+    "new": 0,
+    "delta": 0.0
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40005,
+    "policy": "information",
+    "levels": 4,
+    "old": 57089,
+    "new": 57207,
+    "delta": 51215.27777777612
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40005,
+    "policy": "value",
+    "levels": 4,
+    "old": 87656,
+    "new": 87825,
+    "delta": 73350.69444444776
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40006,
+    "policy": "nominal",
+    "levels": 4,
+    "old": 32567,
+    "new": 32469,
+    "delta": -42534.722222222015
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40006,
+    "policy": "robust",
+    "levels": 4,
+    "old": 0,
+    "new": 0,
+    "delta": 0.0
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40006,
+    "policy": "information",
+    "levels": 4,
+    "old": 50854,
+    "new": 50188,
+    "delta": -289062.5
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40006,
+    "policy": "value",
+    "levels": 4,
+    "old": 60200,
+    "new": 60004,
+    "delta": -85069.44444444776
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40007,
+    "policy": "nominal",
+    "levels": 4,
+    "old": 34845,
+    "new": 34444,
+    "delta": -174045.13888888806
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40007,
+    "policy": "robust",
+    "levels": 4,
+    "old": 0,
+    "new": 0,
+    "delta": 0.0
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40007,
+    "policy": "information",
+    "levels": 4,
+    "old": 53894,
+    "new": 53764,
+    "delta": -56423.61111111194
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40007,
+    "policy": "value",
+    "levels": 4,
+    "old": 52538,
+    "new": 52073,
+    "delta": -201822.91666666418
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40008,
+    "policy": "nominal",
+    "levels": 4,
+    "old": 24631,
+    "new": 24631,
+    "delta": 0.0
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40008,
+    "policy": "robust",
+    "levels": 4,
+    "old": 0,
+    "new": 0,
+    "delta": 0.0
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40008,
+    "policy": "information",
+    "levels": 4,
+    "old": 67610,
+    "new": 67413,
+    "delta": -85503.47222222388
+  },
+  {
+    "regime": "mismatch",
+    "seed": 40008,
+    "policy": "value",
+    "levels": 4,
+    "old": 88363,
+    "new": 88300,
+    "delta": -27343.75
+  }
+]

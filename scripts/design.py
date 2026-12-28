@@ -86,7 +86,7 @@ def objective(name, dt):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--starts", type=int, default=4)
+    p.add_argument("--starts", type=int, default=6)
     p.add_argument("--skip", type=int, default=0)
     p.add_argument("--refine", action="store_true")
     args = p.parse_args()
@@ -96,6 +96,8 @@ if __name__ == "__main__":
         f = objective(name, dt)
         for i in range(1 if name == "nominal" or args.refine else args.starts):
             x0 = np.array(NOMINAL if name == "nominal" else ROBUST, dtype=float)
+            if name == "nominal" and not args.refine:
+                x0 = np.array([1.5730339362253454, 0.5446848472396977])
             if name == "robust" and not args.refine:
                 x0 = rng.normal(0, 2, len(x0))
                 x0[0] += np.pi / 2

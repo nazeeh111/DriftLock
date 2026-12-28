@@ -60,6 +60,8 @@ class Tape:
             or type(self.mismatch) is not bool
         ):
             raise ValueError("Expected a uint32 shot seed and boolean mismatch switch")
+        if any(type(v) not in (int, float) for row in self.knots for v in row):
+            raise ValueError("Knot entries must be numbers")
         x = np.asarray(self.knots, dtype=float)
         if x.ndim != 2 or x.shape[1] != 4 or len(x) < 2 or not np.isfinite(x).all():
             raise ValueError(
@@ -69,6 +71,9 @@ class Tape:
             raise ValueError("Knots must span the whole horizon in strictly increasing order")
         if (abs(x[:, 1:]) > [2.8, 0.14, 0.20]).any():
             raise ValueError("Knot exceeds +/- 2.8 MHz, 0.14 gain error or 0.20 readout bias")
+
+        # A browser round trip can serialize 0.0 as 0. Normalize both before hashing.
+        object.__setattr__(self, "knots", tuple(map(tuple, x.tolist())))
 
     def at(self, times):
         t, d, g, b = np.asarray(self.knots).T

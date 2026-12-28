@@ -1,0 +1,709 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.96in,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={When does calibration increase useful single-qubit gate throughput?},pdfauthor={}}
+\definecolor{ink}{HTML}{193A3B}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\us}{\,\mu\mathrm{s}}
+\newcommand{\ns}{\,\mathrm{ns}}
+\newcommand{\mhz}{\,\mathrm{MHz}}
+\newcommand{\xgate}{X_{\pi/2}}
+\newcommand{\heading}[1]{\vspace{4pt}\par{\large\bfseries\color{ink}#1}\par}
+\newcommand{\smallcap}[1]{{\small #1\par}}
+\newcommand{\paper}[2]{\href{https://arxiv.org/abs/#1}{arXiv:#1}#2}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries\color{ink} When does calibration increase useful\\[4pt]
+single-qubit gate throughput?\par}
+\vspace{6pt}
+{\large A paired simulation of finite-shot control on drifting transmons}
+% Supply author names and affiliations here before submission.
+\end{center}
+
+\begin{abstract}
+A calibration can improve the next gate while displacing more useful work than it restores.
+We count requested quarter turns that meet fixed infidelity and leakage limits before
+their deadlines. Seven policies see the same demand and run against continuous paths
+on a simulated three-level transmon. The controller observes imperfect finite-shot
+diagnostics. The scorer evaluates the hidden channel after scheduling. Across 64 paired
+gradual-drift paths, choosing probes or continued work by expected qualifying requests
+increased throughput by 14.37 million gates per simulated second relative to fixed
+nominal pulses (95\% bootstrap interval 12.94 to 15.82 million). The same policy lost
+1.57 million on quiet paths. The difference under abrupt drift was inconclusive.
+Under gradual drift it exceeded unconditional information-rate probing by 2.82 million,
+but the difference fell to 0.24 million with an interval spanning zero when that
+comparator could decline a costly diagnostic using the same work forecast.
+These results concern synthetic workloads and assumed timing only.
+\end{abstract}
+
+\section{The resource is a device second}
+Fast calibration has been demonstrated on superconducting devices~\cite{marciniak}.
+A complementary approach designs rotations that tolerate parameter errors~\cite{wright}.
+A scheduler faces a third question. If a queue is already available, when should the
+device interrupt it? Counting served gates alone rewards a controller for issuing
+low-quality operations. Averaging error over those served can reward a controller
+for spending most of the clock offline.
+
+Let batch $b$ request $D_b$ instances of $\xgate=\exp(-i\pi X/4)$.
+Requests expire at the next fixed boundary. For a policy $a$, let $S_b^a$ be its
+served requests, $t_j$ their actual pulse midpoints and $T$ the common horizon.
+Our useful throughput is
+\begin{equation}
+ R_a=\frac{1}{T}\sum_b\sum_{j\in S_b^a}
+ \one\{e_a(t_j)\leq 1.5\times10^{-3},\ L_a(t_j)\leq 5\times10^{-5}\}.
+ \label{eq:rate}
+\end{equation}
+Here $e$ is mean infidelity including lost population, and $L$ is mean leakage.
+We use these two limits for every policy, condition and cost. They define a
+simulated service contract. Each request tests one channel on computational
+inputs. The experiment does not model the performance of a long quantum circuit.
+
+A request can expire unserved, be served and rejected, or qualify. This partition
+makes the trade-off observable. In particular, a controller can increase $R_a$
+while increasing mean infidelity among served requests. We show this on gradual
+paths and examine how declining a probe and changing its type affect the comparison.
+
+\newpage
+\section{Physical model and score}
+Let $a$ lower an oscillator truncated to three levels and $n=a^\dagger a$.
+Write $d(t)$ for the unknown frequency offset in MHz, $g(t)$ for the fractional
+drive error and $f$ for the commanded frequency offset. The gain command is $c$.
+With time in ns, $\kappa=2\pi/1000$ converts MHz to radians per ns. Within a gate
+the rotating-wave Hamiltonian in the continuous carrier frame is
+\begin{align}
+ H/\hbar &=\kappa\left[(d-f)n+\tfrac{\alpha}{2}n(n-1)\right]
+   +\tfrac{c(1+g)}{2}\left[z(t)a^\dagger+z^*(t)a\right],\\
+ \dot\rho &=-i[H/\hbar,\rho]+T_1^{-1}\mathcal D[a]\rho+
+             2T_\phi^{-1}\mathcal D[n]\rho,\qquad
+ \mathcal D[A]\rho=A\rho A^\dagger-\tfrac12\{A^\dagger A,\rho\}.
+\end{align}
+The nominal parameters are $\alpha=-230\mhz$, $T_1=38\us$ and $T_\phi=58\us$.
+The factor two makes the pure dephasing rate of the $01$ coherence $1/T_\phi$.
+We use midpoint drift within a rotation and within an individual probe sequence.
+Different shots in one block can see different offsets.
+
+\heading{An axis that survives a frequency change}
+The carrier phase relative to a common reference is
+$\phi(t)=\phi(0)+\kappa\int_0^t f(s)\,ds$. A frequency update at $t_*$ sets
+the new phase intercept to $\phi(t_*)-\kappa f_{\rm new}t_*$ modulo $2\pi$.
+The logical $X$ follows this continuous frame. In a fixed frame, writing
+$V=\exp(-i\phi n)$, the state is $V\rho V^\dagger$ and the complex drive is
+$z\exp(-i\phi)$. Transforming the state back introduces $-\dot\phi n$ and
+recovers the detuning above. All intervals advance phase, including idle time.
+Because a $0.35\mhz$ step is $7/20000$ turns per ns, the clock stores an exact
+integer phase residue. No phase is inferred from the hidden frequency.
+
+\heading{Leakage-inclusive fidelity}
+Let $P$ project onto levels zero and one and let $K_r$ be Kraus operators of
+the full gate channel. On the computational space put
+$M_r=\xgate^\dagger P K_r P$. The Haar second moment of a pure qubit state is
+$(I+{\rm SWAP})/6$. Contracting it against $M_r\otimes M_r^\dagger$ gives
+\begin{equation}
+ 1-e=\int\!\sum_r |\langle\psi|M_r|\psi\rangle|^2\,d\psi
+ =\frac{s+\sum_r |\tr M_r|^2}{6},\quad
+ s=\sum_r\tr(M_r^\dagger M_r),\quad L=1-\frac{s}{2}.
+ \label{eq:fid}
+\end{equation}
+The survival term $s$ need not equal two. Keeping it explicit avoids conditioning
+on successful return to the qubit space~\cite{nielsen,wood}. Leakage is reported
+separately and is never added a second time to $e$. For example, a map that transfers every input to level two gives
+$s=0$ and thus $e=L=1$. The implementation contracts the channel directly.
+Writing $E_{kl,ij}=\langle k|\mathcal E(|i\rangle\langle j|)|l\rangle$
+with all four indices in the qubit space gives
+\[
+ s=\sum_{k,i}E_{kk,ii},\qquad
+ \sum_r|\tr M_r|^2=\sum_{k,l,i,j}U^*_{ki}E_{kl,ij}U_{lj},\quad U=\xgate.
+\]
+An independent calculation averages target overlaps on the six signed
+Pauli eigenstates.
+
+\newpage
+\section{Controls, diagnostics and the clock}
+The short pulse is a derivative-corrected cosine~\cite{motzoi}. Its unfiltered
+envelope on $0\leq t\leq u=16\ns$ is
+$[1.57304(1-\cos wt)+0.54525\,i w\sin wt]/u$, with $w=2\pi/u$ and
+times expressed numerically in ns. The long pulse uses $u=44\ns$ and
+\begin{equation}
+ z_0(t)=\frac{2}{u}\sin(\pi t/u)
+       \sum_{m=1}^8 (x_m+i y_m)\sin(m\pi t/u).
+\end{equation}
+Both are zero outside their support. A finite impulse response produces
+$z(t)=\sum_{j=0}^8 \binom{8}{j}z_0(t-0.5j)/256$.
+The full slots cost 20 and 48 ns. The response magnitude before its first
+zero is $|\cos(\pi\nu/2)|^8$ for frequency $\nu$ in GHz. We require the
+peak effective drive across the response grid to be at most 0.72 radians/ns.
+
+For the long pulse we minimized the weighted average of
+$1-|\tr(\xgate^\dagger P U P)|^2/4$ for coherent three- and four-level
+propagators. The training grid has $d\in\{-1.15,0,1.15\}$ MHz and
+$g\in\{-0.065,0,0.065\}$. The center has weight five and every other point
+weight one. A quadratic penalty discourages peaks above 0.47 radians/ns.
+We retained the best objective of six fixed-seed starts. This finite search
+does not certify a global optimum. The short pulse was optimized at the
+nominal point. Neither design used the held-out paths.
+
+\heading{What a diagnostic observes}
+Each shot resets to $0.982|0\rangle\langle0|+0.018|1\rangle\langle1|$.
+Options are a reference with no drive, one short pulse, five consecutive
+short pulses, or two short pulses separated by 72 ns with final phase
+$+\pi/2$ or $-\pi/2$. The latter two are Ramsey probes. All use the current
+trim. If $p_i$ are the final level probabilities, the bright probability is
+\begin{equation}
+ q=\sum_i p_i\, {\rm clip}_{[.004,.996]}(r_i+h v_i),\quad
+ r=(.045,.935,.760),\quad v=(.30,.75,.55).
+\end{equation}
+The unknown readout bias $h$ is a nuisance variable. Higher levels, if
+present, share the assignment response of level two.
+
+\heading{Every operation competes with service}
+A shot costs 380 ns for reset, the sequence duration (0, 20, 100 or 112 ns),
+360 ns for readout and an extra wait $w_s$ of 180 ns by default. A 40-shot
+block incurs a further $1.2\us$ update. An active controller spends $1.6\us$
+at each boundary even when it continues service. A change takes 880 ns to
+program and 1200 ns to settle, then 12 new train shots, 12 new positive-phase
+Ramsey shots and a 900 ns assessment. Calibration time includes all shot
+blocks, programming and settling. Downtime adds the blocking choices,
+updates and assessments. Idle slack is reported separately. These are
+declared device charges, independent of host computation time.
+
+\newpage
+\section{Two criteria on a shared action space}
+The controller receives the order book, clock, trim and observed counts.
+Its posterior covers $17\times15\times3$ hypotheses for $(d,g,h)$, on
+$0.35\mhz$ steps from $-2.8$ to $2.8$, gain steps of 0.02 from $-0.14$
+to $0.14$, and biases $-0.16,0,0.16$. The initial discretized Gaussian
+has widths 0.28 MHz and 0.018, with 2.5\% total mass on nonzero bias.
+At each new batch, probability diffuses to each available neighbor along the
+three axes with respective weights 0.115, 0.10 and 0.035. Missing mass stays
+at the boundary. We mix in 7\% of a broad prior with widths 1.5 MHz and
+0.08 and 15\% nonzero bias mass. Both priors split the latter equally.
+
+Given current distribution $p(s)$, probe $j$, $N$ shots and $k$ bright
+reports, form the joint predictive weights
+\begin{equation}
+ w_{jk}(s)=p(s)\binom{N}{k}q_j(s)^k[1-q_j(s)]^{N-k},\qquad
+ p(s\mid j,k)=\frac{w_{jk}(s)}{\sum_{s'}w_{jk}(s')}.
+\end{equation}
+This filter assumes a static state within the block. The simulator draws a
+Bernoulli outcome at each shot's own time. The filter therefore remains
+approximate even with matched device parameters.
+
+\heading{The decision after a count}
+Write the trim as $(i,a)$ with $|i|\leq6$, $|a|\leq5$, $f=0.35i$ MHz
+and $c=(1+0.02a)^{-1}$. One update can move at most two indices on
+each axis. Only a fresh diagnostic allows a change. The choices include
+holding, and exclude changes that cannot fit their complete checks. Let
+$A(s,u)$ be the modeled pass indicator at trim $u$. For an intervention
+cost $z$ ns in batch $b$ of length $B$, let
+\begin{equation}
+ C_b(z)=\min\{D_b,\lfloor(B-z)/20\rfloor\}
+ +\sum_{r=b+1}^{\min(b+2,b_{\rm last})}\min\{D_r,\lfloor B/20\rfloor\}.
+\end{equation}
+This forecast freezes the state for at most three batches and assumes
+uninterrupted service after the current action. Realized schedules replan
+and pay again. Write $c_j$ for routing plus probe and update costs and
+$c_u$ for the full cost of a change, zero for a hold. Summing the optimal
+conditional reward over all outcomes cancels the Bayes normalizer,
+\begin{equation}
+ V_j=\sum_{k=0}^{N}\max_{u\ {\rm feasible}}
+ C_b(c_j+c_u)\sum_s w_{jk}(s) A(s,u).
+ \label{eq:value}
+\end{equation}
+Continuing service has value $V_0=C_b(1600)\sum_s p(s)A(s,u_{\rm old})$.
+The work policy chooses the largest of these values. After a change, fresh
+evidence updates the next decision. A pass probability of at least 0.90
+labels recovery as supported. A lower value is logged as uncertain and
+does not veto the current service.
+
+\newpage
+\heading{Information, stopping and baselines}
+Let $x=(d,g)$ and $W_{jk}(x)=\sum_h w_{jk}(x,h)$. The information policy
+ranks a diagnostic by the expected information in its count about $x$ per
+second through the measurement decision,
+\begin{equation}
+ I_j=\frac{10^9}{c_j}\sum_{x,k} W_{jk}(x)\log
+ \frac{W_{jk}(x)}{p(x)\sum_{x'}W_{jk}(x')}.
+\end{equation}
+Continuing has zero information. This rule probes whenever a feasible option
+has positive information. It credits only evidence available before deciding
+to change. The same conditional choice in Eq.~\eqref{eq:value} follows
+either ranking, including the same recovery costs. A gated comparator
+takes the best information probe only when its $V_j>V_0$. It separates the
+ability to skip a measurement from the ability to choose a different one.
+
+Fixed nominal and robust service spend no time on decisions. Periodic
+calibration uses the five-pulse and positive-phase Ramsey blocks every fourth
+batch starting at the first, if both fit. Point feedback selects the best
+information probe every batch. These last two controls choose the closest
+feasible trim to the posterior mean in index units. All active policies
+use the short pulse for service and identical post-change checks.
+
+\section{Matched paths and finite-sample inference}
+A path lasts 16 batches of $144\us$, or $2.304$ ms. Demand is drawn
+uniformly from 4200 to 8100 inclusive for each batch. A seed fixes demand,
+piecewise-linear drift and shot uniforms indexed by batch, role, probe,
+repeat and shot. An extra probe cannot change the random stream of a
+future batch. Matched probes use the same uniforms, but their probabilities
+can differ after timing or trim changes. The controller cannot inspect the
+hidden trajectory, seed, regime, uniform variates or true work scores.
+
+For each coordinate the quiet path adds a centered Gaussian offset,
+a Gaussian random walk and one sinusoid of uniform random phase.
+In MHz and fractional gain units the offset widths are $(0.06,0.004)$,
+the increment widths are $(0.021,0.0014)$ and the sinusoidal amplitudes
+are $(0.10,0.005)$. Knots include 49 equally spaced times and the
+four ramp endpoints. Baseline readout bias has width 0.004. Gradual
+paths add a modulated ramp with independently signed endpoint scales
+1.1--2.2 MHz and 5.5--12\% gain. At normalized time $u$ this ramp
+multiplies each scale by $u+0.10\sin(4\pi u+\psi)$, with the same coordinate
+phase $\psi$ as the quiet wave. Abrupt paths instead introduce and remove
+a plateau using ramps of 0.4\% of the horizon. Their starts are uniform
+on $[0.20,0.40]$ and $[0.60,0.81]$. A readout stressor applies
+a bias of magnitude 0.17 on this same profile to a quiet path. The
+mismatch plant uses gradual drift, $\alpha=-205\mhz$, $T_1=24\us$,
+$T_\phi=25\us$, 3.5\% excited preparation and a broader filter.
+The controller remains nominal. These are accelerated stress tests.
+
+We held out 64 path seeds per regime (40001--40064), reusing seeds across
+regimes. For an endpoint $Y$, we form $\Delta_i=Y_{i,a}-Y_{i,b}$ on
+each matched path. Each of 4000 bootstrap replicates draws 64 entire pairs
+with replacement and averages their differences. We give the 2.5th and
+97.5th percentiles. Intervals are pointwise. Gates, shots, batches and
+regimes are never pooled as independent replicates. Service-conditional
+means weight paths equally after averaging over each path's served gates.
+
+\newpage
+\section{When feedback returns more work}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Path & Nominal & Robust & Periodic & Point & Information & Gated & Work\\
+\midrule
+Quiet &42.19&20.83&35.02&30.13&33.52&40.86&40.63\\
+Gradual &16.71&20.62&27.51&26.76&28.26&30.84&31.08\\
+Abrupt &25.08&20.10&17.92&21.13&22.74&23.08&23.93\\
+Readout shift &42.19&20.83&34.56&29.50&33.17&40.23&40.17\\
+Mismatch &14.44&0.00&22.69&24.69&24.52&26.89&27.00\\
+\bottomrule
+\end{tabular}
+\end{center}
+\smallcap{\textbf{Table 1.} Mean qualifying requests in millions per simulated second.
+The long pulse cannot exceed $10^3/48=20.83$ million/s. A low error rate alone
+does not overcome this service ceiling at the selected load.}
+
+\begin{center}
+\includegraphics[width=.995\linewidth]{paired.png}
+\end{center}
+\smallcap{\textbf{Figure 1.} Work policy minus three comparators, with paired
+95\% intervals. Each point compares the same 64 paths. Positive favors work.}
+
+Compared with nominal service, work gained 14.37 [12.94, 15.82] million/s
+under gradual drift and 12.57 [11.04, 14.11] under mismatch. The changes
+were $-1.57$ [$-1.87,-1.30$] in quiet conditions, $-2.02$ [$-2.53,-1.60$]
+with misleading readout and $-1.15$ [$-2.60,0.26$] on abrupt paths.
+The two fixed pulses never see readout reports, so the readout shift has
+no effect on their scores.
+
+On gradual paths, work exceeded information by 2.82 [1.40, 4.25] million/s.
+It gained on 43 of 64 paths. The corresponding difference from gated
+information was 0.24 [$-1.15,1.62$]. All five work-minus-gated intervals
+include zero. This comparison is consistent with a benefit of declining
+measurements and leaves the added value of reranking probes unresolved.
+
+The leakage constraint did not independently reject a gate in either
+the main experiment or the cost sweep. Even the robust mismatch failures
+already exceeded the infidelity bound. The results therefore do not identify
+a throughput gain from optimizing leakage separately.
+
+\newpage
+\section{A break-even map at fixed demand}
+We replayed 32 further seeds (50001--50032) across 35 cells. A multiplier
+scales both drift coordinates before clipping at $\pm2.8\mhz$ and
+$\pm14\%$ gain. The extra wait applies to every diagnostic and check shot.
+Within a column all costs share the same trajectories. Between columns
+the underlying random draws and order books are paired.
+
+\begin{center}
+\includegraphics[width=.96\linewidth]{break-even.png}
+\end{center}
+\smallcap{\textbf{Figure 2.} Mean difference in millions of qualifying gates
+per simulated second. Green denotes a gain, orange a loss. An asterisk
+marks a paired 95\% interval containing zero. The dagger marks infeasible
+correction. Axes index tested settings, with no assumption of interpolation.}
+
+Against nominal, the sign changes between multipliers 0.25 and 0.50
+at each tested wait through 1100 ns. The robust comparison is different.
+At twice the drift and 1100 ns wait, work trails robust by 2.29 million/s
+(interval for the difference $[-4.25,-0.12]$).
+
+The shortest probe is the reference. A change after this probe requires
+$1600+40(740+w_s)+1200+2980+12(1692+2w_s)$ ns to diagnose, change
+and check. This permits at most 1379 ns of integer wait. At $w_s=2000\ns$ this is $183684\ns$, beyond the deadline.
+Neither active objective made a correction on any of the 224 paths in this
+row. Work paid $25.6\us$ in decisions and continued service. The information
+rule still probed. Any advantage over that rule in this row reflects avoided
+diagnostics alone.
+
+\newpage
+\section{Service quality and matched interventions}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Path & Unserved (thousands) & Infidelity (ppm) & Leakage (ppm)\\
+\midrule
+Quiet & $-16.63$ [$-17.46,-15.84$] & 26 [$-2,52$] & $-0.009$ [$-0.018,0.001$]\\
+Gradual & $-16.69$ [$-17.60,-15.80$] & 196 [118,274] & $-0.011$ [$-0.024,0.001$]\\
+Abrupt & $-15.23$ [$-16.38,-14.11$] & 839 [616,1061] & 0.009 [$-0.007,0.024$]\\
+Readout & $-16.50$ [$-17.37,-15.65$] & 41 [12,70] & 0.002 [$-0.008,0.012$]\\
+Mismatch & $-16.65$ [$-17.63,-15.68$] & 202 [114,288] & $-0.059$ [$-0.096,-0.021$]\\
+\bottomrule
+\end{tabular}
+\vspace{6pt}
+
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Path & Calibration ($\mu$s) & Downtime ($\mu$s) & Rate (millions/s)\\
+\midrule
+Quiet & $-405$ [$-422,-389$] & $-417$ [$-434,-401$] & 7.10 [6.67,7.53]\\
+Gradual & $-403$ [$-419,-387$] & $-415$ [$-431,-398$] & 2.82 [1.40,4.25]\\
+Abrupt & $-369$ [$-393,-346$] & $-380$ [$-405,-356$] & 1.19 [0.04,2.31]\\
+Readout & $-402$ [$-419,-386$] & $-414$ [$-432,-397$] & 7.00 [6.35,7.57]\\
+Mismatch & $-402$ [$-420,-384$] & $-414$ [$-432,-395$] & 2.49 [0.76,4.21]\\
+\bottomrule
+\end{tabular}
+\end{center}
+\smallcap{\textbf{Table 2.} Paired differences for work minus information, with
+95\% intervals. Times and counts are per path. Ppm means parts per million.}
+
+Gradual paths show why both the numerator and denominator matter.
+Per path, work served 16689 more requests, of which the net increase in
+rejections was 10193. The difference was 6496 more qualifying requests
+[3217,9789], despite worse mean infidelity among those served.
+
+\heading{Holding versus a bounded change}
+At the seventh information-policy boundary we retained the entire history
+through the diagnostic update. One branch held. The other chose the best
+feasible nonzero change even if the model preferred to hold. Both then
+resumed the same policy. The full-path rate differences for change minus
+hold were $-0.81$ [$-0.97,-0.64$] in quiet conditions, 0.21 [$-0.58,0.95$]
+for gradual drift, 1.13 [0.54,1.67] for abrupt drift, $-0.58$ [$-0.78,-0.35$]
+for the readout shift and 0.70 [$-0.31,1.77$] under mismatch, in millions/s.
+This local intervention includes the cost and information of a new check.
+Its sign need not match that of adopting the full controller at time zero.
+
+\heading{A selected ambiguity, outside the study}
+With three $240\us$ batches, 9800 requests each and development seed 5,
+a train yielded 66 bright reports in 88 shots. At 4\% gain error, hypotheses
+$-1.05$ and $+1.05\mhz$ predict 0.622 and 0.636 bright probability.
+Their likelihood ratio favors the positive sign by only 1.97. The next
+information-selected Ramsey probe returned 22/88, with predictions 0.739
+and 0.238. The base-ten log likelihood ratio for this second count alone
+was 19.87. The controller used its full grid, moved $+0.70\mhz$ and set
+$c=1/1.04$. Fresh checks (23/40 and 19/40) raised modeled passage from
+0.859 to 0.987. The corrected branch qualified 12866 requests versus zero
+for holding. This selected illustration is not an estimate of average benefit.
+
+\newpage
+\section{How reliable is a fresh check?}
+A recovery check can change the posterior without guaranteeing the next
+gate. We evaluated this distinction after the study by replaying the
+information and work policies on the same held-out paths. Each replay
+recovered the original qualifying count. The following calculations use
+the work policy's realized measurements. The supplemental data include both
+policies. The counts below are events, clustered within 64 paths per
+regime.
+
+\heading{Estimating both control errors}
+At the end of each diagnostic block we compared the pre- and post-count
+posterior means with the hidden values at that instant. The table gives
+root mean squared errors over the blocks actually selected. A second
+comparison uses the first served gate after each correction. We count
+how often a check labeled as supported was followed by a failure of
+either true limit.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Before $\to$ after diagnostic} & & \\
+\cmidrule(lr){3-4}
+Path & Blocks & MHz & Gain (pp) & Checks & Failed / supported\\
+\midrule
+Quiet & 401 & $0.189\to0.209$ & $1.26\to1.45$ & 66 & 0 / 46\\
+Gradual & 414 & $0.557\to0.400$ & $3.13\to2.51$ & 201 & 8 / 118\\
+Abrupt & 508 & $0.852\to0.585$ & $4.65\to3.60$ & 337 & 8 / 75\\
+Readout & 407 & $0.216\to0.232$ & $1.44\to1.69$ & 87 & 2 / 61\\
+Mismatch & 413 & $0.566\to0.411$ & $3.26\to2.59$ & 196 & 14 / 120\\
+\bottomrule
+\end{tabular}
+\end{center}
+\smallcap{\textbf{Table 3.} Frequency and gain estimation errors and subsequent
+recovery outcomes. Gain errors are in percentage points (pp). A supported
+check has posterior passage probability at least 0.90. The final column
+conditions on this label. The other checks were uncertain.}
+
+Both estimation errors decreased on the selected gradual, abrupt and
+mismatch blocks. They increased modestly on quiet and shifted-readout
+blocks. These associations depend on which probes the policy selected.
+We did not randomize the choice of probe.
+
+For the mismatch paths, 14 of 120 supported changes were followed by a
+failure (11.7\%, path-bootstrap interval 6.1--17.6\%). Under gradual drift
+the fraction was 8 of 118 (6.8\%, interval 2.5--11.8\%). We resampled
+paths and recomputed the ratio of totals. In particular, zero observed
+failures in the quiet case does not imply zero future risk.
+
+\heading{Does verification improve the probability forecast?}
+For each change let $y$ denote actual passage of the first served gate,
+and $p_-$ and $p_+$ the predicted passage probabilities at the new trim
+immediately before and after the two check blocks. We averaged
+$(p_+-y)^2-(p_--y)^2$ over changes. A negative value means a better
+forecast. Resampling whole paths and recomputing this event-weighted mean
+gave $-0.074$ [$-0.094,-0.055$] under abrupt drift and $-0.004$
+[$-0.016,0.008$] under gradual drift. The larger improvement occurred on abrupt paths. This comparison holds the
+action and subsequent outcome fixed. It does not estimate the value
+of eliminating the check and reclaiming its time.
+
+
+\newpage
+\section{Numerical checks}
+We composed exact unitary midpoint steps and symmetric half-steps of
+Lindblad dissipation. During the Ramsey wait the undriven generator
+includes the anharmonic term and dissipation together. A separate adaptive
+eighth-order Runge--Kutta solver (DOP853) integrated density matrices
+in a fixed reference frame using the continuous waveform. It used absolute
+tolerance $10^{-12}$, relative tolerance $2\times10^{-10}$ and maximum
+step 0.25 ns. The two solvers share the pulse and physical parameters.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\multicolumn{4}{c}{Maximum absolute infidelity difference (ppm)}\\
+\cmidrule(l){2-5}
+Step (ns) & Nominal & Robust & Nominal, mismatch & Robust, mismatch\\
+\midrule
+0.5000 &3.297&64.539&3.753&63.790\\
+0.2500 &0.818&16.621&0.933&16.442\\
+0.1250 &0.204&4.186&0.233&4.141\\
+0.0625 &0.051&1.048&0.058&1.037\\
+\bottomrule
+\end{tabular}
+\end{center}
+\smallcap{\textbf{Table 4.} Split solver versus independent six-state calculation
+at residual MHz and gain pairs $(0,1)$, $(0.62,1.034)$, $(-1.15,0.935)$
+and $(1.65,1.105)$. The benchmark used $0.125\ns$. At that step the
+largest leakage discrepancy across all four columns was 0.072 ppm.}
+
+The scorer uses a tensor-product quintic spline on a $29\times29$ grid
+over $[-5,5]$ MHz and effective gains $[0.76,1.28]$, with extrapolation
+forbidden. On 64 off-grid points per pulse and plant, no qualifying decision
+changed against direct propagation at the benchmark step. Maximum absolute
+errors were below $1.4\times10^{-9}$ for infidelity and $1.6\times10^{-7}$
+for the probe probabilities tested. These are sampled checks, not uniform bounds.
+
+After two frequency changes the fixed-frame reference and the phase-tracked
+nominal gate agreed to $1.8\times10^{-13}$ on both scores. Resetting the phase
+at the final change instead raised infidelity from 0.000293 to 0.349.
+
+\heading{Level count can change the answer}
+At $0.0625\ns$ on the same four test points, the largest robust-pulse leakage
+difference under mismatch was 85.0 ppm from three to four levels, 0.75 ppm
+from four to five and 0.0031 ppm from five to six. In a post-study sensitivity
+check we reran the first eight gradual and first eight mismatch paths with
+a four-level plant, a $21\times21$ grid and $0.0625\ns$ steps. Three mismatch
+information schedules changed. Work averaged 34.07 versus 28.79 million/s
+for information on the gradual subset and 29.50 versus 24.89 on mismatch.
+This small subset cannot establish convergence of the policy distribution.
+
+A separate sweep over six anharmonicities from $-250$ to $-200\mhz$ in
+10 MHz steps, two pulses and the nine design offsets found 12 leakage-only
+failures among 108 three-level settings. Only one persisted at both four
+and five levels. At $-200\mhz$, residual $+1.15\mhz$ and unit gain,
+the five-level robust pulse had $e=0.001156$ and $L=57.3$ ppm.
+
+\newpage
+\section{Comparison with a published observable}
+We used the experimental estimates printed in Fig.~3(d,e) and Sec.~III of
+Hyypp\"a et al.~\cite{hyyppa,data}. We could verify the data record but
+could not retrieve its raw archive. The 6.25 ns values below are from the
+displayed example, distinct from the multi-run summary in the article.
+
+We constructed cosine and four-term FAST derivative-removal pulses using
+the article's frequency windows (194--214 and 450--1000 MHz) and weight
+ratio 5, with a 0.41 ns terminal gap. For a four-level device at
+$\alpha=-212\mhz$ we adjusted area for half excitation, minimized
+single-pulse coherent leakage over the derivative coefficient and applied
+symmetric virtual phases. The comparison uses the paper's Appendix C
+jump coefficients, with $T_1=35\us$, thermal occupation 0.02 and
+$n/\sqrt{40\us}$ for dephasing. It omits electronics distortions. The
+published error estimates were not used in calibration.
+
+We used breadth-first Clifford words over four signed quarter turns with
+one slot for the identity, averaging $G=53/24$ slots. For each ideal
+group product we propagated its unnormalized joint state, averaging over
+the 24 possible next Cliffords, then applied the noisy inverse word.
+At lengths $0,50,\ldots,2500$, fits to ground and level-two probabilities
+give $a+b p^m$ and $A+B\lambda^m$. Following the experimental convention
+we report $(1-p)/(2G)$ and $A(1-\lambda)/G$. These are fitted observables,
+distinct from the single-gate scores of Eq.~\eqref{eq:fid}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrlrrr@{}}
+\toprule
+Pulse & ns & Observable & Published & Simulated & Difference\\
+\midrule
+Cosine &6.25& Error & $730\pm50$&576.3&$-153.7$\\
+FAST &6.25& Error & $180\pm20$&109.4&$-70.6$\\
+Cosine &6.25& Leakage & $410\pm90$&709.9&$+299.9$\\
+FAST &6.25& Leakage & $18\pm5$&18.0&$-0.01$\\
+Cosine &10.8& Error & $184\pm6$&165.5&$-18.5$\\
+FAST &7.9& Error & $156\pm7$&128.6&$-27.4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\smallcap{\textbf{Table 5.} Per-gate values in ppm. Differences subtract the
+reported estimate before rounding. Quoted uncertainties belong to the
+experiment. Halving the simulation step from 0.02 to 0.01 ns moved these
+predictions by less than 0.07 ppm.}
+
+The simulation underpredicts all four gate-error estimates and overpredicts
+the displayed cosine leakage. Close agreement for one FAST leakage value
+does not generalize to gate errors. The exact decomposition, length grid,
+calibration and device history can differ. This comparison does not
+validate feedback performance or the timing assumptions.
+
+\newpage
+\section{How the workload changes the comparison}
+The same diagnostic has different opportunity costs at different loads.
+For a single batch let $m$ be capacity with continued work and $m'$ capacity
+after an intervention, both capped by requests. Let $p$ be the probability
+of qualification with current settings and $p'$ its predicted value after
+the intervention. At a fixed state the immediate gain is
+\begin{equation}
+ m'p'-mp=m'(p'-p)-(m-m')p .
+\end{equation}
+The first term values the improvement on gates still served. The second
+charges the work displaced at the old success probability. This identity
+holds for fixed $m'$ and $p'$. For count-dependent changes we instead
+average the product inside each outcome as in Eq.~\eqref{eq:value}.
+
+\heading{A supplemental load sweep}
+After the main analysis we drew 32 further gradual paths (seeds
+60001--60032). Each was replayed three times, replacing every $D_b$ by
+$\lfloor D_b/r\rfloor$ for $r=1,2,3$. Clock boundaries, drift, diagnostic
+timing and random streams were held fixed. Policies replanned at each
+load. The rates below therefore reflect different decisions as well as
+different capacities.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Demand & Nominal & Robust & Information & Work & Work minus robust\\
+\midrule
+Full & 16.32 & 20.76 & 27.87 & 29.17 & $8.41$ [$6.02,10.74$]\\
+Half & 8.56 & 19.13 & 19.92 & 19.98 & $0.85$ [$0.40,1.29$]\\
+Third & 5.79 & 13.99 & 13.66 & 13.45 & $-0.53$ [$-0.76,-0.32$]\\
+\bottomrule
+\end{tabular}
+\end{center}
+\smallcap{\textbf{Table 6.} Millions of qualifying gates per simulated second.
+The final column gives a paired mean and pointwise 95\% interval on these
+additional paths. Differences are computed before rounding.}
+
+A robust pulse fits 3000 requests per batch. At one-third load there
+are at most 2700 requests, so its length no longer causes missed work.
+In these paths the ordering reverses. The difference between the work
+and information criteria at one-third load is $-0.21$ [$-0.53,0.14$]
+million/s. The lower absolute rates reflect fewer requests available.
+These comparisons do not identify an optimal load or policy.
+
+\heading{What would change the decision}
+The cost map holds demand fixed and changes the time spent calibrating.
+The load sweep holds that timing fixed and changes demand. Taken together
+they place the gain from feedback in a particular part of the design space.
+A device already meeting the limits, or a queue that leaves enough room
+for a longer pulse, can favor static control. A sustained offset at high
+load gives a short corrected rotation many subsequent requests over which
+to recover the cost of measurement.
+
+\newpage
+
+\section{Scope and reproducibility}
+The channel score tests isolated requests, with no readout or reset between
+work slots. It does not carry a leaked computational state from one request
+into the next. The model omits spectator modes, crosstalk, non-Markovian
+distortions, general state-preparation errors, correlated shot noise and
+control-induced drift. The simulated order book is known and rigid.
+The assumed diagnostic clock is not a measurement of firmware latency.
+The controller has a deliberately limited prior, coarse grid and short
+planning horizon. A different filter or a controller trained to abstain
+may behave differently. Bootstrap intervals quantify variability under
+the stated generator only.
+
+The reproducibility materials fix the pulse coefficients, finite-shot
+likelihood, generator and integer clock. They include path-level outcomes,
+paired intervals, an editable trajectory and a replay that reconciles
+each served gate against its timestamp. Changing the time mesh or plant
+requires recomputing response tables. For comparison of schedules, the
+trajectory and demand must remain fixed, with the policy changed separately.
+
+For the long pulse in Sec.~3, the coefficients of the real and imaginary
+quadratures in increasing mode order are, to five decimals,
+\begin{align*}
+ x={}&(-6.56847,\ 0.98740,\ {-}3.10959,\ 3.46952,\ {-}1.84244,\ {-}3.19958,\ 0.90545,\ {-}0.75972),\\
+ y={}&(2.90454,\ 1.53094,\ 3.68321,\ 6.51489,\ 3.24926,\ {-}2.01243,\ {-}0.45710,\ {-}1.12087).
+\end{align*}
+The mismatch filter replaces the nine binomial tap numerators by
+$(3,14,30,50,62,50,30,14,3)$ with the same denominator of 256.
+
+The main result is conditional. Under gradual drift and high demand,
+recovering enough service can outweigh calibration time even if the mean
+error among served gates rises. Quiet devices and misleading readout give
+counterexamples. Under abrupt drift, a beneficial local correction can
+coexist with inconclusive evidence for enabling the whole controller.
+
+\begingroup
+\small
+\setlength{\parskip}{1pt}
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{marciniak} M. A. Marciniak et al.,
+Millisecond-Scale Calibration and Benchmarking of Superconducting Qubits,
+\paper{2602.11912}{ (2026).}
+\bibitem{wright} E. Wright et al., Superconducting Qubit Gates Robust to
+Parameter Fluctuations, Phys. Rev. Applied \textbf{25}, 054037 (2026),
+\paper{2511.22580}{.}
+\bibitem{nielsen} M. A. Nielsen, A simple formula for the average gate
+fidelity of a quantum dynamical operation, Phys. Lett. A \textbf{303},
+249--252 (2002), \paper{quant-ph/0205035}{.}
+\bibitem{wood} C. J. Wood and J. M. Gambetta, Quantification and
+characterization of leakage errors, Phys. Rev. A \textbf{97}, 032306 (2018),
+\paper{1704.03081}{.}
+\bibitem{motzoi} F. Motzoi, J. M. Gambetta, P. Rebentrost and F. K. Wilhelm,
+Simple pulses for elimination of leakage in weakly nonlinear qubits,
+Phys. Rev. Lett. \textbf{103}, 110501 (2009), \paper{0901.0534}{.}
+\bibitem{hyyppa} E. Hyypp\"a et al., Reducing leakage of single-qubit gates
+for superconducting quantum processors using analytical control pulse
+envelopes, PRX Quantum \textbf{5}, 030353 (2024), \paper{2402.17757v2}{.}
+\bibitem{data} E. Hyypp\"a et al., Experimental data accompanying Ref.~\cite{hyyppa},
+Zenodo, version 2 (2024), \href{https://doi.org/10.5281/zenodo.13808824}{doi:10.5281/zenodo.13808824}.
+\end{thebibliography}
+\endgroup
+\end{document}

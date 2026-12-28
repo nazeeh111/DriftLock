@@ -70,3 +70,13 @@ The break-even analysis varies the scale of the gradual path and additional
 wait per diagnostic and check shot. It reports paired differences at sampled
 points. Zero crossing between cells is not assumed. All conclusions concern
 simulation only.
+
+## Supplemental analyses
+
+The [load comparison](../results/load_paired.csv) uses 32 additional gradual-drift paths with seeds 60001 through 60032. At each seed the demand count in every batch is divided by one, two or three and rounded down. All other exogenous inputs are unchanged. These comparisons and the checks below were added after the main study.
+
+The [posterior audit](../results/recovery_check.csv) evaluates detuning and fractional gain root mean squared error just before and after a selected diagnostic, against the state at the end of its block. It also assesses forecasts of the first post-change gate. For changes with a supported check, false support is the fraction whose first served gate failed either true limit. The mean squared probability change subtracts the pre-check score from the post-check score for the same outcome. It is a forecast comparison on realized changes. It does not estimate what would have happened without the check. Intervals resample whole paths, then recompute event-weighted rates. The selected example is separate from these estimates.
+
+For the higher-level sensitivity analysis, the first eight held-out gradual and first eight mismatch paths use four oscillator levels and a 0.0625 ns mesh. The controller remains the nominal three-level estimator. Frozen rescoring keeps the observed schedule unchanged. Closed-loop replay allows both outcomes and actions to change. Six additional anharmonicities from −250 through −200 MHz test whether leakage alone can change acceptance at the same limits.
+
+See [branch syntax](branching.md) for explicit interventions and [evidence boundaries](evidence.md) for the fitted experimental observables.

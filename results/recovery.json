@@ -1,0 +1,1278 @@
+{
+  "schema": "driftlock/branches/1",
+  "limits": [
+    0.0015,
+    5e-05
+  ],
+  "tape": {
+    "demand": {
+      "requests": [
+        9800,
+        9800,
+        9800
+      ],
+      "batch_ns": 240000,
+      "extra_ns": 180,
+      "shots": 88,
+      "check_shots": 40
+    },
+    "seed": 5,
+    "knots": [
+      [
+        0.0,
+        1.05,
+        0.04,
+        0.0
+      ],
+      [
+        720000.0,
+        1.05,
+        0.04,
+        0.0
+      ]
+    ],
+    "mismatch": false
+  },
+  "runs": [
+    {
+      "policy": "information",
+      "edits": {
+        "0": {
+          "probe": "train",
+          "apply": "hold"
+        },
+        "2": {
+          "probe": "continue"
+        },
+        "1": {
+          "apply": "hold"
+        }
+      },
+      "tape_id": "d24247cc0f55fff0247f0a212786ef20fe919bb476105e05716a32c64d68367d",
+      "path_id": "83fd82e5dba394cfc3bb8c0d0df365b99b3a0be20077330fd357eef676537388",
+      "events": [
+        {
+          "batch": 0,
+          "kind": "decision",
+          "start": 0,
+          "end": 1600,
+          "trim": [
+            0,
+            0
+          ],
+          "phase": 0,
+          "intercept": 0,
+          "choices": {
+            "continue": {
+              "nats": 0.0,
+              "rate": 0.0,
+              "expected": 29175.26739694527,
+              "ns": 1600
+            },
+            "short": {
+              "nats": 0.02413711709704977,
+              "rate": 282.2394422012368,
+              "expected": 27115.13627054826,
+              "ns": 85520
+            },
+            "train": {
+              "nats": 0.3990151678701373,
+              "rate": 4310.881243195087,
+              "expected": 26775.827279969635,
+              "ns": 92560
+            },
+            "ramsey+": {
+              "nats": 0.49688664674485084,
+              "rate": 5307.710719800577,
+              "expected": 26716.96179654599,
+              "ns": 93616
+            },
+            "ramsey-": {
+              "nats": 0.4969039711995825,
+              "rate": 5307.8957784949425,
+              "expected": 26716.960159236423,
+              "ns": 93616
+            },
+            "reference": {
+              "nats": 1.5126320130990982e-14,
+              "rate": 1.805912145533785e-10,
+              "expected": 27202.46360153237,
+              "ns": 83760
+            }
+          },
+          "probes": [
+            "train"
+          ],
+          "prior": {
+            "mean": [
+              2.641054688729104e-18,
+              -2.822676196250543e-20,
+              -5.084979882522499e-20
+            ],
+            "sd": [
+              0.27997692031094484,
+              0.017999934492942824,
+              0.025298221281347028
+            ],
+            "correlation": -8.660097860235504e-17,
+            "map": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "drift_bias_mass": 0.025
+          },
+          "phase_end": 0
+        },
+        {
+          "batch": 0,
+          "kind": "diagnostic",
+          "start": 1600,
+          "end": 91360,
+          "trim": [
+            0,
+            0
+          ],
+          "phase": 0,
+          "intercept": 0,
+          "probe": "train",
+          "shots": 88,
+          "bright": 66,
+          "index": 0,
+          "reset_ns": 380,
+          "pulse_ns": 100,
+          "readout_ns": 360,
+          "wait_ns": 180,
+          "interval": [
+            0.6503697004398789,
+            0.828716766227675
+          ],
+          "phase_end": 0,
+          "posterior": {
+            "mean": [
+              0.02464071518954338,
+              0.04340537763824764,
+              0.01589360098893718
+            ],
+            "sd": [
+              0.2862415634125291,
+              0.012405270907304694,
+              0.04790011397449673
+            ],
+            "correlation": -0.02737529000191261,
+            "map": [
+              0.0,
+              0.04,
+              0.0
+            ],
+            "drift_bias_mass": 0.09949326059239547
+          },
+          "pass_probability": 0.6945909290216129
+        },
+        {
+          "batch": 0,
+          "kind": "update",
+          "start": 91360,
+          "end": 92560,
+          "trim": [
+            0,
+            0
+          ],
+          "phase": 0,
+          "intercept": 0,
+          "phase_end": 0,
+          "suggested": [
+            0,
+            2
+          ],
+          "applied": [
+            0,
+            0
+          ],
+          "hold_value": 18734.506537570946,
+          "change_value": 22680.0610007055
+        },
+        {
+          "batch": 0,
+          "kind": "work",
+          "start": 92560,
+          "end": 240000,
+          "trim": [
+            0,
+            0
+          ],
+          "phase": 0,
+          "intercept": 0,
+          "pulse": "nominal",
+          "count": 7372,
+          "requested": 9800,
+          "phase_end": 0
+        },
+        {
+          "batch": 1,
+          "kind": "decision",
+          "start": 240000,
+          "end": 241600,
+          "trim": [
+            0,
+            0
+          ],
+          "phase": 0,
+          "intercept": 0,
+          "choices": {
+            "continue": {
+              "nats": 0.0,
+              "rate": 0.0,
+              "expected": 11895.750088396639,
+              "ns": 1600
+            },
+            "short": {
+              "nats": 0.03824703033061429,
+              "rate": 447.22907308950283,
+              "expected": 12373.779823894765,
+              "ns": 85520
+            },
+            "train": {
+              "nats": 0.4122333694434214,
+              "rate": 4453.688088195996,
+              "expected": 12956.191107113087,
+              "ns": 92560
+            },
+            "ramsey+": {
+              "nats": 0.7177317054392864,
+              "rate": 7666.763218245668,
+              "expected": 12227.102199172972,
+              "ns": 93616
+            },
+            "ramsey-": {
+              "nats": 0.7151435627317599,
+              "rate": 7639.1168468184915,
+              "expected": 12227.192434722903,
+              "ns": 93616
+            },
+            "reference": {
+              "nats": 0.003631029431853087,
+              "rate": 43.35039913864717,
+              "expected": 12442.402072817678,
+              "ns": 83760
+            }
+          },
+          "probes": [
+            "ramsey+"
+          ],
+          "prior": {
+            "mean": [
+              0.022915865126275373,
+              0.040367001203569806,
+              0.014263712207521676
+            ],
+            "sd": [
+              0.4726915848623577,
+              0.02579506060303518,
+              0.062063877011394125
+            ],
+            "correlation": -0.0017038735097378117,
+            "map": [
+              0.0,
+              0.04,
+              0.0
+            ],
+            "drift_bias_mass": 0.15841321545408035
+          },
+          "phase_end": 0
+        },
+        {
+          "batch": 1,
+          "kind": "diagnostic",
+          "start": 241600,
+          "end": 332416,
+          "trim": [
+            0,
+            0
+          ],
+          "phase": 0,
+          "intercept": 0,
+          "probe": "ramsey+",
+          "shots": 88,
+          "bright": 22,
+          "index": 0,
+          "reset_ns": 380,
+          "pulse_ns": 112,
+          "readout_ns": 360,
+          "wait_ns": 180,
+          "interval": [
+            0.17128323377232502,
+            0.34963029956012115
+          ],
+          "phase_end": 0,
+          "posterior": {
+            "mean": [
+              0.749176928262034,
+              0.03304564703790882,
+              -0.014316027273199689
+            ],
+            "sd": [
+              0.24352957847340803,
+              0.040844587040239834,
+              0.06359911763040012
+            ],
+            "correlation": -0.24860017247225738,
+            "map": [
+              0.7,
+              0.04,
+              0.0
+            ],
+            "drift_bias_mass": 0.16600767188486243
+          },
+          "pass_probability": 0.19568243840555702
+        },
+        {
+          "batch": 1,
+          "kind": "update",
+          "start": 332416,
+          "end": 333616,
+          "trim": [
+            0,
+            0
+          ],
+          "phase": 0,
+          "intercept": 0,
+          "phase_end": 0,
+          "suggested": [
+            2,
+            2
+          ],
+          "applied": [
+            0,
+            0
+          ],
+          "hold_value": 3349.8876630647305,
+          "change_value": 11055.393863081103
+        },
+        {
+          "batch": 1,
+          "kind": "work",
+          "start": 333616,
+          "end": 479996,
+          "trim": [
+            0,
+            0
+          ],
+          "phase": 0,
+          "intercept": 0,
+          "pulse": "nominal",
+          "count": 7319,
+          "requested": 9800,
+          "phase_end": 0
+        },
+        {
+          "batch": 1,
+          "kind": "idle",
+          "start": 479996,
+          "end": 480000,
+          "trim": [
+            0,
+            0
+          ],
+          "phase": 0,
+          "intercept": 0,
+          "phase_end": 0
+        },
+        {
+          "batch": 2,
+          "kind": "decision",
+          "start": 480000,
+          "end": 481600,
+          "trim": [
+            0,
+            0
+          ],
+          "phase": 0,
+          "intercept": 0,
+          "choices": {
+            "continue": {
+              "nats": 0.0,
+              "rate": 0.0,
+              "expected": 2221.0549405984366,
+              "ns": 1600
+            },
+            "short": {
+              "nats": 0.10418532913841605,
+              "rate": 1218.2568888963524,
+              "expected": 2809.8920115129627,
+              "ns": 85520
+            },
+            "train": {
+              "nats": 0.7722056711759877,
+              "rate": 8342.757899481285,
+              "expected": 2925.287031016124,
+              "ns": 92560
+            },
+            "ramsey+": {
+              "nats": 0.5585276300801854,
+              "rate": 5966.155679373028,
+              "expected": 2647.463564197909,
+              "ns": 93616
+            },
+            "ramsey-": {
+              "nats": 0.6320863692318652,
+              "rate": 6751.905328489417,
+              "expected": 2663.5114734556037,
+              "ns": 93616
+            },
+            "reference": {
+              "nats": 0.0200371748069441,
+              "rate": 239.22128470563632,
+              "expected": 2852.9719014706334,
+              "ns": 83760
+            }
+          },
+          "probes": [],
+          "prior": {
+            "mean": [
+              0.6967343954337833,
+              0.030732601302842378,
+              -0.012847918676333068
+            ],
+            "sd": [
+              0.48876569927839225,
+              0.044897384087038195,
+              0.07285333910972425
+            ],
+            "correlation": -0.031341885113902984,
+            "map": [
+              0.7,
+              0.04,
+              0.0
+            ],
+            "drift_bias_mass": 0.2137764856933653
+          },
+          "phase_end": 0
+        },
+        {
+          "batch": 2,
+          "kind": "work",
+          "start": 481600,
+          "end": 677600,
+          "trim": [
+            0,
+            0
+          ],
+          "phase": 0,
+          "intercept": 0,
+          "pulse": "nominal",
+          "count": 9800,
+          "requested": 9800,
+          "phase_end": 0
+        },
+        {
+          "batch": 2,
+          "kind": "idle",
+          "start": 677600,
+          "end": 720000,
+          "trim": [
+            0,
+            0
+          ],
+          "phase": 0,
+          "intercept": 0,
+          "phase_end": 0
+        }
+      ],
+      "totals": {
+        "requested": 29400,
+        "served": 24491,
+        "missed": 4909,
+        "rejected": 24491,
+        "qualified": 0,
+        "over_leakage": 0,
+        "over_error": 24491,
+        "horizon_ns": 720000,
+        "throughput": 0.0,
+        "infidelity": 0.0028895411679705028,
+        "leakage": 2.6925010980471145e-06,
+        "calibration_ns": 180576,
+        "blocking_ns": 7200,
+        "downtime_ns": 187776,
+        "idle_ns": 42404,
+        "work_ns": 489820,
+        "corrections": 0,
+        "shots": 176,
+        "missed_useful": 29400
+      },
+      "batches": [
+        {
+          "batch": 0,
+          "requested": 9800,
+          "served": 7372,
+          "missed": 2428,
+          "rejected": 7372,
+          "qualified": 0,
+          "infidelity": 0.002889541167970495,
+          "leakage": 2.692501098047121e-06,
+          "over_leakage": 0,
+          "over_error": 7372
+        },
+        {
+          "batch": 1,
+          "requested": 9800,
+          "served": 7319,
+          "missed": 2481,
+          "rejected": 7319,
+          "qualified": 0,
+          "infidelity": 0.0028895411679704945,
+          "leakage": 2.6925010980471213e-06,
+          "over_leakage": 0,
+          "over_error": 7319
+        },
+        {
+          "batch": 2,
+          "requested": 9800,
+          "served": 9800,
+          "missed": 0,
+          "rejected": 9800,
+          "qualified": 0,
+          "infidelity": 0.0028895411679705153,
+          "leakage": 2.692501098047105e-06,
+          "over_leakage": 0,
+          "over_error": 9800
+        }
+      ],
+      "charges": {
+        "decision": 4800,
+        "reset_ns": 66880,
+        "pulse_ns": 18656,
+        "readout_ns": 63360,
+        "wait_ns": 31680,
+        "diagnostic_shots": 176,
+        "diagnostic": 180576,
+        "update": 2400,
+        "work": 489820,
+        "idle": 42404,
+        "check": 0,
+        "settle": 0,
+        "program": 0,
+        "assessment": 0,
+        "check_shots": 0
+      }
+    },
+    {
+      "policy": "information",
+      "edits": {
+        "0": {
+          "probe": "train",
+          "apply": "hold"
+        },
+        "2": {
+          "probe": "continue"
+        }
+      },
+      "tape_id": "d24247cc0f55fff0247f0a212786ef20fe919bb476105e05716a32c64d68367d",
+      "path_id": "83fd82e5dba394cfc3bb8c0d0df365b99b3a0be20077330fd357eef676537388",
+      "events": [
+        {
+          "batch": 0,
+          "kind": "decision",
+          "start": 0,
+          "end": 1600,
+          "trim": [
+            0,
+            0
+          ],
+          "phase": 0,
+          "intercept": 0,
+          "choices": {
+            "continue": {
+              "nats": 0.0,
+              "rate": 0.0,
+              "expected": 29175.26739694527,
+              "ns": 1600
+            },
+            "short": {
+              "nats": 0.02413711709704977,
+              "rate": 282.2394422012368,
+              "expected": 27115.13627054826,
+              "ns": 85520
+            },
+            "train": {
+              "nats": 0.3990151678701373,
+              "rate": 4310.881243195087,
+              "expected": 26775.827279969635,
+              "ns": 92560
+            },
+            "ramsey+": {
+              "nats": 0.49688664674485084,
+              "rate": 5307.710719800577,
+              "expected": 26716.96179654599,
+              "ns": 93616
+            },
+            "ramsey-": {
+              "nats": 0.4969039711995825,
+              "rate": 5307.8957784949425,
+              "expected": 26716.960159236423,
+              "ns": 93616
+            },
+            "reference": {
+              "nats": 1.5126320130990982e-14,
+              "rate": 1.805912145533785e-10,
+              "expected": 27202.46360153237,
+              "ns": 83760
+            }
+          },
+          "probes": [
+            "train"
+          ],
+          "prior": {
+            "mean": [
+              2.641054688729104e-18,
+              -2.822676196250543e-20,
+              -5.084979882522499e-20
+            ],
+            "sd": [
+              0.27997692031094484,
+              0.017999934492942824,
+              0.025298221281347028
+            ],
+            "correlation": -8.660097860235504e-17,
+            "map": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "drift_bias_mass": 0.025
+          },
+          "phase_end": 0
+        },
+        {
+          "batch": 0,
+          "kind": "diagnostic",
+          "start": 1600,
+          "end": 91360,
+          "trim": [
+            0,
+            0
+          ],
+          "phase": 0,
+          "intercept": 0,
+          "probe": "train",
+          "shots": 88,
+          "bright": 66,
+          "index": 0,
+          "reset_ns": 380,
+          "pulse_ns": 100,
+          "readout_ns": 360,
+          "wait_ns": 180,
+          "interval": [
+            0.6503697004398789,
+            0.828716766227675
+          ],
+          "phase_end": 0,
+          "posterior": {
+            "mean": [
+              0.02464071518954338,
+              0.04340537763824764,
+              0.01589360098893718
+            ],
+            "sd": [
+              0.2862415634125291,
+              0.012405270907304694,
+              0.04790011397449673
+            ],
+            "correlation": -0.02737529000191261,
+            "map": [
+              0.0,
+              0.04,
+              0.0
+            ],
+            "drift_bias_mass": 0.09949326059239547
+          },
+          "pass_probability": 0.6945909290216129
+        },
+        {
+          "batch": 0,
+          "kind": "update",
+          "start": 91360,
+          "end": 92560,
+          "trim": [
+            0,
+            0
+          ],
+          "phase": 0,
+          "intercept": 0,
+          "phase_end": 0,
+          "suggested": [
+            0,
+            2
+          ],
+          "applied": [
+            0,
+            0
+          ],
+          "hold_value": 18734.506537570946,
+          "change_value": 22680.0610007055
+        },
+        {
+          "batch": 0,
+          "kind": "work",
+          "start": 92560,
+          "end": 240000,
+          "trim": [
+            0,
+            0
+          ],
+          "phase": 0,
+          "intercept": 0,
+          "pulse": "nominal",
+          "count": 7372,
+          "requested": 9800,
+          "phase_end": 0
+        },
+        {
+          "batch": 1,
+          "kind": "decision",
+          "start": 240000,
+          "end": 241600,
+          "trim": [
+            0,
+            0
+          ],
+          "phase": 0,
+          "intercept": 0,
+          "choices": {
+            "continue": {
+              "nats": 0.0,
+              "rate": 0.0,
+              "expected": 11895.750088396639,
+              "ns": 1600
+            },
+            "short": {
+              "nats": 0.03824703033061429,
+              "rate": 447.22907308950283,
+              "expected": 12373.779823894765,
+              "ns": 85520
+            },
+            "train": {
+              "nats": 0.4122333694434214,
+              "rate": 4453.688088195996,
+              "expected": 12956.191107113087,
+              "ns": 92560
+            },
+            "ramsey+": {
+              "nats": 0.7177317054392864,
+              "rate": 7666.763218245668,
+              "expected": 12227.102199172972,
+              "ns": 93616
+            },
+            "ramsey-": {
+              "nats": 0.7151435627317599,
+              "rate": 7639.1168468184915,
+              "expected": 12227.192434722903,
+              "ns": 93616
+            },
+            "reference": {
+              "nats": 0.003631029431853087,
+              "rate": 43.35039913864717,
+              "expected": 12442.402072817678,
+              "ns": 83760
+            }
+          },
+          "probes": [
+            "ramsey+"
+          ],
+          "prior": {
+            "mean": [
+              0.022915865126275373,
+              0.040367001203569806,
+              0.014263712207521676
+            ],
+            "sd": [
+              0.4726915848623577,
+              0.02579506060303518,
+              0.062063877011394125
+            ],
+            "correlation": -0.0017038735097378117,
+            "map": [
+              0.0,
+              0.04,
+              0.0
+            ],
+            "drift_bias_mass": 0.15841321545408035
+          },
+          "phase_end": 0
+        },
+        {
+          "batch": 1,
+          "kind": "diagnostic",
+          "start": 241600,
+          "end": 332416,
+          "trim": [
+            0,
+            0
+          ],
+          "phase": 0,
+          "intercept": 0,
+          "probe": "ramsey+",
+          "shots": 88,
+          "bright": 22,
+          "index": 0,
+          "reset_ns": 380,
+          "pulse_ns": 112,
+          "readout_ns": 360,
+          "wait_ns": 180,
+          "interval": [
+            0.17128323377232502,
+            0.34963029956012115
+          ],
+          "phase_end": 0,
+          "posterior": {
+            "mean": [
+              0.749176928262034,
+              0.03304564703790882,
+              -0.014316027273199689
+            ],
+            "sd": [
+              0.24352957847340803,
+              0.040844587040239834,
+              0.06359911763040012
+            ],
+            "correlation": -0.24860017247225738,
+            "map": [
+              0.7,
+              0.04,
+              0.0
+            ],
+            "drift_bias_mass": 0.16600767188486243
+          },
+          "pass_probability": 0.19568243840555702
+        },
+        {
+          "batch": 1,
+          "kind": "update",
+          "start": 332416,
+          "end": 333616,
+          "trim": [
+            0,
+            0
+          ],
+          "phase": 0,
+          "intercept": 0,
+          "phase_end": 0,
+          "suggested": [
+            2,
+            2
+          ],
+          "applied": [
+            2,
+            2
+          ],
+          "hold_value": 3349.8876630647305,
+          "change_value": 11055.393863081103
+        },
+        {
+          "batch": 1,
+          "kind": "program",
+          "start": 333616,
+          "end": 334496,
+          "trim": [
+            0,
+            0
+          ],
+          "phase": 0,
+          "intercept": 0,
+          "to": [
+            2,
+            2
+          ],
+          "phase_end": 0
+        },
+        {
+          "batch": 1,
+          "kind": "settle",
+          "start": 334496,
+          "end": 335696,
+          "trim": [
+            2,
+            2
+          ],
+          "phase": 0,
+          "intercept": 17056,
+          "phase_end": 16800
+        },
+        {
+          "batch": 1,
+          "kind": "check",
+          "start": 335696,
+          "end": 376496,
+          "trim": [
+            2,
+            2
+          ],
+          "phase": 16800,
+          "intercept": 17056,
+          "probe": "train",
+          "shots": 40,
+          "bright": 23,
+          "index": 0,
+          "reset_ns": 380,
+          "pulse_ns": 100,
+          "readout_ns": 360,
+          "wait_ns": 180,
+          "interval": [
+            0.42195068541991065,
+            0.7149060744004962
+          ],
+          "phase_end": 8000,
+          "posterior": {
+            "mean": [
+              0.7320209406726712,
+              0.051095357998701074,
+              -0.0015585733862075058
+            ],
+            "sd": [
+              0.2133226301525831,
+              0.015561724193860194,
+              0.04913582796096818
+            ],
+            "correlation": -0.01927034977127735,
+            "map": [
+              0.7,
+              0.04,
+              0.0
+            ],
+            "drift_bias_mass": 0.09440463829726793
+          },
+          "pass_probability": 0.9822603691773405
+        },
+        {
+          "batch": 1,
+          "kind": "check",
+          "start": 376496,
+          "end": 417776,
+          "trim": [
+            2,
+            2
+          ],
+          "phase": 8000,
+          "intercept": 17056,
+          "probe": "ramsey+",
+          "shots": 40,
+          "bright": 19,
+          "index": 1,
+          "reset_ns": 380,
+          "pulse_ns": 112,
+          "readout_ns": 360,
+          "wait_ns": 180,
+          "interval": [
+            0.329354701126789,
+            0.6250263789330753
+          ],
+          "phase_end": 5920,
+          "posterior": {
+            "mean": [
+              0.7259468659146205,
+              0.05091763548089072,
+              -0.0020665647571841985
+            ],
+            "sd": [
+              0.17100171385195795,
+              0.015180843011549153,
+              0.047693685549308744
+            ],
+            "correlation": -0.04832512053970763,
+            "map": [
+              0.7,
+              0.04,
+              0.0
+            ],
+            "drift_bias_mass": 0.08902180981140535
+          },
+          "pass_probability": 0.9874483154781881
+        },
+        {
+          "batch": 1,
+          "kind": "assessment",
+          "start": 417776,
+          "end": 418676,
+          "trim": [
+            2,
+            2
+          ],
+          "phase": 5920,
+          "intercept": 17056,
+          "before": 0.8592720241785406,
+          "after": 0.9874483154781881,
+          "status": "supported",
+          "phase_end": 18520
+        },
+        {
+          "batch": 1,
+          "kind": "work",
+          "start": 418676,
+          "end": 479996,
+          "trim": [
+            2,
+            2
+          ],
+          "phase": 18520,
+          "intercept": 17056,
+          "pulse": "nominal",
+          "count": 3066,
+          "requested": 9800,
+          "phase_end": 17000
+        },
+        {
+          "batch": 1,
+          "kind": "idle",
+          "start": 479996,
+          "end": 480000,
+          "trim": [
+            2,
+            2
+          ],
+          "phase": 17000,
+          "intercept": 17056,
+          "phase_end": 17056
+        },
+        {
+          "batch": 2,
+          "kind": "decision",
+          "start": 480000,
+          "end": 481600,
+          "trim": [
+            2,
+            2
+          ],
+          "phase": 17056,
+          "intercept": 17056,
+          "choices": {
+            "continue": {
+              "nats": 0.0,
+              "rate": 0.0,
+              "expected": 9020.290357778582,
+              "ns": 1600
+            },
+            "short": {
+              "nats": 0.04163930466985337,
+              "rate": 486.8955176549739,
+              "expected": 7109.461502395982,
+              "ns": 85520
+            },
+            "train": {
+              "nats": 0.4520773758298375,
+              "rate": 4884.1548814805265,
+              "expected": 6792.971467457898,
+              "ns": 92560
+            },
+            "ramsey+": {
+              "nats": 0.5028666440929033,
+              "rate": 5371.588661050496,
+              "expected": 6746.209385784262,
+              "ns": 93616
+            },
+            "ramsey-": {
+              "nats": 0.5879624387476898,
+              "rate": 6280.576383819965,
+              "expected": 6742.255953182949,
+              "ns": 93616
+            },
+            "reference": {
+              "nats": 0.012713601478613185,
+              "rate": 151.78607304934556,
+              "expected": 7190.460028057687,
+              "ns": 83760
+            }
+          },
+          "probes": [],
+          "prior": {
+            "mean": [
+              0.6751305853004808,
+              0.04735258812558417,
+              -0.0018546385413349637
+            ],
+            "sd": [
+              0.4568383434113839,
+              0.027974171913951303,
+              0.06187738910807396
+            ],
+            "correlation": 0.1791672266659987,
+            "map": [
+              0.7,
+              0.04,
+              0.0
+            ],
+            "drift_bias_mass": 0.14969730339652326
+          },
+          "phase_end": 19456
+        },
+        {
+          "batch": 2,
+          "kind": "work",
+          "start": 481600,
+          "end": 677600,
+          "trim": [
+            2,
+            2
+          ],
+          "phase": 19456,
+          "intercept": 17056,
+          "pulse": "nominal",
+          "count": 9800,
+          "requested": 9800,
+          "phase_end": 3456
+        },
+        {
+          "batch": 2,
+          "kind": "idle",
+          "start": 677600,
+          "end": 720000,
+          "trim": [
+            2,
+            2
+          ],
+          "phase": 3456,
+          "intercept": 17056,
+          "phase_end": 17056
+        }
+      ],
+      "totals": {
+        "requested": 29400,
+        "served": 20238,
+        "missed": 9162,
+        "rejected": 7372,
+        "qualified": 12866,
+        "over_leakage": 0,
+        "over_error": 7372,
+        "horizon_ns": 720000,
+        "throughput": 17869444.444444444,
+        "infidelity": 0.001372060553012182,
+        "leakage": 2.5154726348084022e-06,
+        "calibration_ns": 264736,
+        "blocking_ns": 8100,
+        "downtime_ns": 272836,
+        "idle_ns": 42404,
+        "work_ns": 404760,
+        "corrections": 1,
+        "shots": 256,
+        "missed_useful": 16534
+      },
+      "batches": [
+        {
+          "batch": 0,
+          "requested": 9800,
+          "served": 7372,
+          "missed": 2428,
+          "rejected": 7372,
+          "qualified": 0,
+          "infidelity": 0.002889541167970495,
+          "leakage": 2.692501098047121e-06,
+          "over_leakage": 0,
+          "over_error": 7372
+        },
+        {
+          "batch": 1,
+          "requested": 9800,
+          "served": 3066,
+          "missed": 6734,
+          "rejected": 0,
+          "qualified": 3066,
+          "infidelity": 0.000502569872655276,
+          "leakage": 2.4140383249221082e-06,
+          "over_leakage": 0,
+          "over_error": 0
+        },
+        {
+          "batch": 2,
+          "requested": 9800,
+          "served": 9800,
+          "missed": 0,
+          "rejected": 0,
+          "qualified": 9800,
+          "infidelity": 0.000502569872655202,
+          "leakage": 2.4140383249222336e-06,
+          "over_leakage": 0,
+          "over_error": 0
+        }
+      ],
+      "charges": {
+        "decision": 4800,
+        "reset_ns": 97280,
+        "pulse_ns": 27136,
+        "readout_ns": 92160,
+        "wait_ns": 46080,
+        "diagnostic_shots": 176,
+        "diagnostic": 180576,
+        "update": 2400,
+        "work": 404760,
+        "program": 880,
+        "settle": 1200,
+        "check_shots": 80,
+        "check": 82080,
+        "assessment": 900,
+        "idle": 42404
+      }
+    }
+  ],
+  "diagnosis": {
+    "hypotheses": [
+      [
+        -1.05,
+        0.04
+      ],
+      [
+        1.05,
+        0.04
+      ]
+    ],
+    "evidence": [
+      {
+        "probe": "train",
+        "k": 66,
+        "n": 88,
+        "probability": [
+          0.6215236149434639,
+          0.6363596548307842
+        ],
+        "log10_likelihood_ratio": 0.29410224564719295
+      },
+      {
+        "probe": "ramsey+",
+        "k": 22,
+        "n": 88,
+        "probability": [
+          0.7387969616936589,
+          0.2380134331862948
+        ],
+        "log10_likelihood_ratio": 19.865640091817216
+      }
+    ],
+    "local_nats_per_second": {
+      "short": 2308.4017291341597,
+      "train": 7494.862405171495,
+      "ramsey+": 10045.728762334942,
+      "ramsey-": 10032.064787140878,
+      "reference": 2524.2336246780214
+    },
+    "frequency_mhz": 0.7,
+    "drive_multiplier": 0.9615384615384615,
+    "assessment": {
+      "batch": 1,
+      "kind": "assessment",
+      "start": 417776,
+      "end": 418676,
+      "trim": [
+        2,
+        2
+      ],
+      "phase": 5920,
+      "intercept": 17056,
+      "before": 0.8592720241785406,
+      "after": 0.9874483154781881,
+      "status": "supported",
+      "phase_end": 18520
+    },
+    "qualified": [
+      0,
+      12866
+    ]
+  }
+}

@@ -27,13 +27,14 @@ from .scenario import Tape
 from .schedule import schedule
 
 
-def observer(tape):
+def observer(tape, *, plant=None):
     """A matched exogenous uniform for each (seed, boundary, role, probe, index, shot).
 
     Query order and extra diagnostics in a different batch cannot move this stream.
     """
     spec = tape.demand
-    plant = response(tape.mismatch)
+    if plant is None:
+        plant = response(tape.mismatch)
 
     def observe(batch, start, trim, probe, role, index, n):
         times = start + shot_ns(probe, spec) * np.arange(n) + RESET + PROBES[probe] / 2
@@ -239,8 +240,38 @@ def replay(tape, policies=("information", "value"), edits=None):
     }
 
 
+def _same_tree(actual, expected, where):
+    """Strict discrete replay with tolerance for independent floating-point arithmetic."""
+    if isinstance(expected, dict):
+        _require(
+            isinstance(actual, dict) and actual.keys() == expected.keys(),
+            "Fields differ in " + where,
+        )
+        for k, value in expected.items():
+            _same_tree(actual[k], value, where + "." + k)
+    elif isinstance(expected, (list, tuple)):
+        _require(
+            isinstance(actual, (list, tuple)) and len(actual) == len(expected),
+            "Length differs in " + where,
+        )
+        for j, (a, b) in enumerate(zip(actual, expected, strict=True)):
+            _same_tree(a, b, f"{where}[{j}]")
+    elif isinstance(expected, float):
+        # The rate divides tiny mutual information by a microsecond-scale cost.
+        # About 2e-14 nats of cross-runtime rounding can become 5e-10 nats/s.
+        atol = 1e-8 if where.endswith(".rate") else 1e-10
+        _require(
+            type(actual) in (int, float) and np.isclose(actual, expected, rtol=1e-9, atol=atol),
+            "Recount failed for " + where,
+        )
+    else:
+        _require(
+            type(actual) is type(expected) and actual == expected, "Recount failed for " + where
+        )
+
+
 def verify(data):
-    """Re-execute all schedules and independently recount each archived ledger."""
+    """Re-execute the controller and check the entire archived schedule, including forecasts."""
     tape = Tape.from_dict(data["tape"])
     _require(
         data["schema"] == "driftlock/1" and data["limits"] == [ERROR_LIMIT, LEAK_LIMIT],
@@ -251,41 +282,14 @@ def verify(data):
     for record in data["runs"]:
         p = record["policy"]
         _require(p not in verified, "Duplicate policy")
-        expected = run(tape, p, record["edits"])
         _require(
             record["tape_id"] == tape.identity and record["path_id"] == tape.path_id, "Wrong tape"
         )
-        for a, b in zip(record["events"], expected["events"], strict=True):
-            # Cached floating estimates can differ slightly between BLAS implementations.
-            keep = (
-                "batch",
-                "kind",
-                "start",
-                "end",
-                "phase",
-                "phase_end",
-                "trim",
-                "intercept",
-                "bright",
-                "probe",
-                "probes",
-                "shots",
-                "index",
-                "to",
-                "applied",
-                "count",
-                "requested",
-                "pulse",
-            )
-            _require(all(a.get(k) == b.get(k) for k in keep), "Divergent schedule or observation")
+        expected = schedule(tape.demand, p, observer(tape), record["edits"])
+        _same_tree(record["events"], expected, "events")
         recounted = score(tape, record["events"])
-        for key, value in recounted["totals"].items():
-            got = record["totals"][key]
-            _require(
-                got == value
-                or (isinstance(value, float) and np.isclose(value, got, rtol=1e-10, atol=1e-14)),
-                "Recount failed for " + key,
-            )
+        for key, value in recounted.items():
+            _same_tree(record[key], value, key)
         verified[p] = recounted["totals"]["throughput"]
     return verified
 
